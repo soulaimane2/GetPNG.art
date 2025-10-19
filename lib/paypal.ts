@@ -1,3 +1,4 @@
+// @ts-ignore - No types available for @paypal/checkout-server-sdk
 import checkoutNodeJssdk from '@paypal/checkout-server-sdk';
 
 function environment() {

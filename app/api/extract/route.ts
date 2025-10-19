@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return new NextResponse(converted.buffer, {
+    return new NextResponse(new Uint8Array(converted.buffer), {
       headers: {
         'Content-Type': converted.mimeType,
         'Content-Disposition': `attachment; filename="${outputFileName}"`,

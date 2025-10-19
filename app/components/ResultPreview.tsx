@@ -1,3 +1,7 @@
+'use client';
+
+import Image from 'next/image';
+
 interface ResultPreviewProps {
   imageUrl: string;
   onReset: () => void;
@@ -26,10 +30,13 @@ export default function ResultPreview({ imageUrl, onReset }: ResultPreviewProps)
 
       <div className="relative mb-6 rounded-lg overflow-hidden bg-gray-100 bg-[linear-gradient(45deg,#f3f4f6_25%,transparent_25%,transparent_75%,#f3f4f6_75%,#f3f4f6),linear-gradient(45deg,#f3f4f6_25%,transparent_25%,transparent_75%,#f3f4f6_75%,#f3f4f6)] bg-[length:20px_20px] bg-[position:0_0,10px_10px]">
         <div className="p-8 flex items-center justify-center min-h-[400px]">
-          <img
+          <Image
             src={imageUrl}
             alt="Transparent design"
             className="max-w-full max-h-[500px] object-contain"
+            width={500}
+            height={500}
+            unoptimized
           />
         </div>
       </div>

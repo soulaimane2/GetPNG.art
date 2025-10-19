@@ -85,7 +85,7 @@ export default function ImageCropper({
     } catch (e) {
       console.error('Failed to crop image:', e);
     }
-  }, [extractionMode, enhanceQuality, onCropComplete, onExtract]);
+  }, [extractionMode, enhanceQuality, outputFormat, onCropComplete, onExtract]);
 
   return (
     <div className="bg-white rounded-2xl shadow-lg p-8">

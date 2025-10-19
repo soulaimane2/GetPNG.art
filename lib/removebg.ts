@@ -7,7 +7,7 @@ export async function removeBackground(imageBuffer: Buffer): Promise<Buffer> {
   }
 
   const formData = new FormData();
-  const blob = new Blob([imageBuffer], { type: 'image/png' });
+  const blob = new Blob([new Uint8Array(imageBuffer)], { type: 'image/png' });
   formData.append('image_file', blob, 'image.png');
   formData.append('size', 'auto');
 

@@ -156,7 +156,7 @@ export default function ExtractionModeSelector({
       )}
 
       <div className="text-xs text-gray-500 text-center">
-        💡 Tip: Try "Smart Auto" if you're not sure which mode to use
+        💡 Tip: Try &quot;Smart Auto&quot; if you&apos;re not sure which mode to use
       </div>
     </div>
   );

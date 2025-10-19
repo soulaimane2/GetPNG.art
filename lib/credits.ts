@@ -92,7 +92,7 @@ export async function deductCredits(
   return {
     success: true,
     balance: user.credits,
-    transactionId: transaction._id.toString(),
+    transactionId: String(transaction._id),
   };
 }
 
