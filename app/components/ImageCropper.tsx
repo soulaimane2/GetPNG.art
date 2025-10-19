@@ -1,61 +1,58 @@
 import { useState, useCallback, useRef } from 'react';
-import Cropper from 'react-easy-crop';
-import { Area } from 'react-easy-crop';
+import { Cropper, CropperRef } from 'react-advanced-cropper';
+import 'react-advanced-cropper/dist/style.css';
+import ExtractionModeSelector from './ExtractionModeSelector';
 
 interface ImageCropperProps {
   image: string;
-  onCropComplete: (blob: Blob) => void;
-  onExtract: () => void;
+  onCropComplete: (blob: Blob, mode: string, enhance: boolean, format: string) => void;
+  onExtract: (mode: string, enhance: boolean, format: string) => void;
   onReset: () => void;
   loading: boolean;
 }
 
-const createImage = (url: string): Promise<HTMLImageElement> =>
-  new Promise((resolve, reject) => {
-    const image = new Image();
-    image.addEventListener('load', () => resolve(image));
-    image.addEventListener('error', (error) => reject(error));
-    image.src = url;
-  });
-
 async function getCroppedImg(
-  imageSrc: string,
-  pixelCrop: Area,
+  canvas: HTMLCanvasElement | null,
   maxWidth: number = 1024
 ): Promise<Blob> {
-  const image = await createImage(imageSrc);
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-
-  if (!ctx) {
-    throw new Error('Could not get canvas context');
+  if (!canvas) {
+    throw new Error('No canvas available');
   }
 
-  let width = pixelCrop.width;
-  let height = pixelCrop.height;
+  let width = canvas.width;
+  let height = canvas.height;
 
   if (width > maxWidth) {
     height = (height * maxWidth) / width;
     width = maxWidth;
   }
 
-  canvas.width = width;
-  canvas.height = height;
+  if (width === canvas.width && height === canvas.height) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error('Canvas is empty'));
+        }
+      }, 'image/png');
+    });
+  }
 
-  ctx.drawImage(
-    image,
-    pixelCrop.x,
-    pixelCrop.y,
-    pixelCrop.width,
-    pixelCrop.height,
-    0,
-    0,
-    width,
-    height
-  );
+  const resizedCanvas = document.createElement('canvas');
+  const ctx = resizedCanvas.getContext('2d');
+
+  if (!ctx) {
+    throw new Error('Could not get canvas context');
+  }
+
+  resizedCanvas.width = width;
+  resizedCanvas.height = height;
+
+  ctx.drawImage(canvas, 0, 0, width, height);
 
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
+    resizedCanvas.toBlob((blob) => {
       if (blob) {
         resolve(blob);
       } else {
@@ -72,71 +69,72 @@ export default function ImageCropper({
   onReset,
   loading,
 }: ImageCropperProps) {
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
-  const [zoom, setZoom] = useState(1);
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
-  const [cropReady, setCropReady] = useState(false);
-
-  const handleCropComplete = useCallback(
-    (croppedArea: Area, croppedAreaPixels: Area) => {
-      setCroppedAreaPixels(croppedAreaPixels);
-      setCropReady(true);
-    },
-    []
-  );
+  const cropperRef = useRef<CropperRef>(null);
+  const [extractionMode, setExtractionMode] = useState('AUTO');
+  const [enhanceQuality, setEnhanceQuality] = useState(true);
+  const [outputFormat, setOutputFormat] = useState('png');
 
   const handleCropAndExtract = useCallback(async () => {
-    if (!croppedAreaPixels) return;
+    if (!cropperRef.current) return;
 
     try {
-      const croppedBlob = await getCroppedImg(image, croppedAreaPixels);
-      onCropComplete(croppedBlob);
-      onExtract();
+      const canvas = cropperRef.current.getCanvas();
+      const croppedBlob = await getCroppedImg(canvas);
+      onCropComplete(croppedBlob, extractionMode, enhanceQuality, outputFormat);
+      onExtract(extractionMode, enhanceQuality, outputFormat);
     } catch (e) {
       console.error('Failed to crop image:', e);
     }
-  }, [image, croppedAreaPixels, onCropComplete, onExtract]);
+  }, [extractionMode, enhanceQuality, onCropComplete, onExtract]);
 
   return (
     <div className="bg-white rounded-2xl shadow-lg p-8">
       <div className="mb-6">
         <h2 className="text-2xl font-semibold text-gray-900 mb-2">
-          Crop Your Design
+          Crop & Extract Your Design
         </h2>
         <p className="text-gray-600">
-          Select the area containing the design you want to extract
+          Drag corners and edges to resize freely, drag center to move
         </p>
       </div>
 
-      <div className="relative w-full h-96 bg-gray-100 rounded-lg mb-6">
-        <Cropper
-          image={image}
-          crop={crop}
-          zoom={zoom}
-          aspect={undefined}
-          onCropChange={setCrop}
-          onCropComplete={handleCropComplete}
-          onZoomChange={setZoom}
-          style={{
-            containerStyle: {
-              borderRadius: '0.5rem',
-            },
-          }}
-        />
-      </div>
+      <div className="grid md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <div className="relative w-full h-96 bg-gray-100 rounded-lg overflow-hidden">
+            <Cropper
+              ref={cropperRef}
+              src={image}
+              className="h-full w-full"
+              stencilProps={{
+                movable: true,
+                resizable: true,
+                lines: true,
+                handlers: true,
+              }}
+              backgroundWrapperProps={{
+                scaleImage: true,
+                moveImage: true,
+              }}
+            />
+          </div>
 
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Zoom
-        </label>
-        <input
-          type="range"
-          value={zoom}
-          min={1}
-          max={3}
-          step={0.1}
-          onChange={(e) => setZoom(Number(e.target.value))}
-          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+          <div className="mt-4 text-xs text-gray-500 bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <span className="font-semibold text-blue-700">💡 Controls:</span>
+            <ul className="mt-2 space-y-1 ml-4 list-disc">
+              <li>Drag corners/edges to resize crop area</li>
+              <li>Drag center to move crop area</li>
+              <li>Scroll or pinch to zoom image</li>
+            </ul>
+          </div>
+        </div>
+
+        <ExtractionModeSelector
+          selectedMode={extractionMode}
+          onModeChange={setExtractionMode}
+          enhanceQuality={enhanceQuality}
+          onEnhanceChange={setEnhanceQuality}
+          selectedFormat={outputFormat}
+          onFormatChange={setOutputFormat}
         />
       </div>
 
@@ -150,8 +148,8 @@ export default function ImageCropper({
         </button>
         <button
           onClick={handleCropAndExtract}
-          disabled={!cropReady || loading}
-          className="flex-1 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+          disabled={loading}
+          className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium rounded-lg hover:from-blue-700 hover:to-indigo-700 disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-lg"
         >
           {loading ? (
             <>
@@ -175,10 +173,15 @@ export default function ImageCropper({
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 ></path>
               </svg>
-              Extracting...
+              Extracting with AI...
             </>
           ) : (
-            'Extract Design'
+            <>
+              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Extract Design
+            </>
           )}
         </button>
       </div>

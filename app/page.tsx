@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 
 export default function LandingPage() {
@@ -7,10 +8,11 @@ export default function LandingPage() {
       <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            <div className="flex items-center gap-3">
+              <Image src="/assets/logo.png" alt="Logo Extractor" width={150} height={50} className="object-contain" />
+              {/* <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                 Logo Extractor
-              </span>
+              </span> */}
             </div>
             <div className="flex items-center gap-4">
               <SignedIn>
@@ -122,6 +124,55 @@ export default function LandingPage() {
               <h3 className="text-xl font-semibold mb-3">3. Download PNG</h3>
               <p className="text-gray-600">
                 Get your transparent PNG ready to use anywhere
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              See The Magic ✨
+            </h2>
+            <p className="text-xl text-gray-600">
+              Crystal-clear results with AI-powered extraction
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+            <div className="space-y-4">
+              <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Before</div>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-200">
+                <Image
+                  src="/assets/comparisions/hoodie-before.webp"
+                  alt="Before extraction"
+                  width={600}
+                  height={600}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="text-sm font-semibold text-green-600 uppercase tracking-wide flex items-center gap-2">
+                After
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
+                </svg>
+              </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-green-500" style={{background: 'repeating-conic-gradient(#f0f0f0 0% 25%, transparent 0% 50%) 50% / 20px 20px'}}>
+                <Image
+                  src="/assets/comparisions/hoodie-after.png"
+                  alt="After extraction - transparent background"
+                  width={600}
+                  height={600}
+                  className="w-full h-auto"
+                />
+              </div>
+              <p className="text-sm text-gray-600 text-center">
+                🎯 Transparent background • 💎 AI-enhanced quality
               </p>
             </div>
           </div>
@@ -299,7 +350,10 @@ export default function LandingPage() {
 
       <footer className="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-2xl font-bold mb-4">Logo Extractor</p>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Image src="/assets/logo.png" alt="Logo Extractor" width={300} height={32} className="object-contain" />
+            {/* <p className="text-2xl font-bold">Logo Extractor</p> */}
+          </div>
           <p className="text-gray-400">
             © 2025 Logo Extractor. All rights reserved.
           </p>

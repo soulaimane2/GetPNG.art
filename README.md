@@ -1,29 +1,41 @@
-# Logo Extractor
+# Logo Extractor ✨
 
-A modern SaaS web app that lets users upload images, crop designs, and extract transparent PNGs using AI-powered background removal. Built with authentication, credit system, and PayPal integration.
+A **next-generation** SaaS web app powered by **Cloudinary AI** that lets users upload images, intelligently extract logos & designs, and get crystal-clear transparent PNGs with AI enhancement. Built with authentication, credit system, and PayPal integration.
 
-## Features
+## 🚀 Features
 
+### AI-Powered Extraction
+- 🤖 **4 Intelligent Extraction Modes**:
+  - 🎯 **Logo Extraction**: Perfect for product logos
+  - 👕 **Design Extraction**: Optimized for clothing designs
+  - 🎨 **Graphic Extraction**: Ideal for illustrations
+  - ✨ **Smart Auto**: AI automatically picks the best method
+- 🎨 **AI Background Removal**: Cloudinary's generative AI for precise extraction
+- 🔮 **Generative Extract**: Natural language prompts for intelligent isolation
+- ⚡ **AI Quality Enhancement**: Automatic upscaling, restoration & sharpening
+- 💎 **Crystal Clear Results**: Gen AI enhancement for professional-quality output
+
+### Core Features
 - 🔐 **Authentication**: Secure sign-in/sign-up with Clerk
 - 🖼️ **Image Upload**: Upload images via button or drag-and-drop
 - ✂️ **Smart Cropping**: Interactive cropping interface with zoom controls
-- 🎨 **Background Removal**: Powered by Remove.bg API
-- 📥 **Easy Download**: Download transparent PNG with one click
+- 📥 **Easy Download**: Download high-quality transparent PNG
 - 💳 **Credit System**: Pay-as-you-go with PayPal integration
 - 📊 **MongoDB Database**: User balance tracking, transactions, and image history
-- 🎯 **Clean UI**: Minimal, modern design with TailwindCSS
-- ⚡ **Fast**: Built with Next.js 15 and Turbopack
+- 🎯 **Modern UI**: Beautiful gradients, smooth animations, premium design
+- ⚡ **Lightning Fast**: Built with Next.js 15 and Turbopack
 
-## Tech Stack
+## 🛠 Tech Stack
 
 - **Framework**: Next.js 15 (App Router)
+- **AI Engine**: Cloudinary Generative AI (2025)
 - **Authentication**: Clerk
 - **Database**: MongoDB with Mongoose
 - **Payment**: PayPal Checkout SDK
 - **Styling**: TailwindCSS
 - **Cropping**: react-easy-crop
 - **Backend**: Next.js API Routes
-- **Background Removal**: Remove.bg API
+- **Image Processing**: Cloudinary SDK
 
 ## Setup Instructions
 
@@ -56,11 +68,16 @@ CLERK_SECRET_KEY=sk_test_xxxxx
 ```
 Get your Clerk keys from [Clerk Dashboard](https://dashboard.clerk.com)
 
-#### Remove.bg API
+#### Cloudinary (replaces Remove.bg)
 ```env
-REMOVE_BG_API_KEY=your_remove_bg_api_key_here
+CLOUDINARY_CLOUD_NAME=your_cloud_name_here
+CLOUDINARY_API_KEY=your_api_key_here
+CLOUDINARY_API_SECRET=your_api_secret_here
 ```
-Get your API key from [Remove.bg](https://www.remove.bg/api)
+Get your credentials from [Cloudinary Console](https://cloudinary.com/console):
+1. Sign up for a free account
+2. Go to Dashboard to find your Cloud Name, API Key, and API Secret
+3. Enable AI features in Settings > Add-ons (Generative Extract, Background Removal, Enhancement)
 
 #### PayPal
 ```env

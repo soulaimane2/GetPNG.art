@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         },
       ],
       application_context: {
-        brand_name: 'Logo Extractor',
+        brand_name: 'getpng.art',
         user_action: 'PAY_NOW',
       },
     });

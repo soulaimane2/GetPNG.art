@@ -20,7 +20,7 @@ export default function ResultPreview({ imageUrl, onReset }: ResultPreviewProps)
           Your Transparent Design
         </h2>
         <p className="text-gray-600">
-          Background removed successfully!
+          Design Extracted successfully!
         </p>
       </div>
 
