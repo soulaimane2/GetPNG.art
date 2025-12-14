@@ -14,7 +14,7 @@
     "cloudinary": "^2.5.1",
     "formidable": "^3.5.2",
     "mongoose": "^8.9.3",
-    "next": "^15.1.6",
+    "next": "15.1.11",
     "react": "^19.0.0",
     "react-advanced-cropper": "^0.20.1",
     "react-dom": "^19.0.0",
